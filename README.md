@@ -41,12 +41,15 @@ src/
     simulation.py                 Synthetic closed-loop herd simulation
     video_flock_only.py           Video-based flock-only MPC workflow
     dynamics.py                   Collective animal dynamics
-    mpc.py                        Nonlinear MPC controller
-    config.py                     Simulation and controller configuration
+     mpc.py                        Nonlinear MPC controller
+     config.py                     Simulation and controller configuration
+     video_geometry.py             Flock geometry and driving-point guidance
 models/                           Local YOLO weights (not version controlled)
 videos/                           Local input videos (not version controlled)
 runs/                             Generated outputs (not version controlled)
 ```
+
+Model and experiment parameters are explicit dataclass fields in `src/mpc_herding/config.py`. This includes MPC fallback behavior and solver tolerance, plus the simulation driving-point offset, random-stream offset, and initial robot pose.
 
 ## Requirements
 
