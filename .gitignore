@@ -1,0 +1,48 @@
+# Entornos virtuales
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Dataset y material de entrenamiento
+datasets/
+frames/
+videos/
+
+# Resultados generados por Ultralytics
+runs/
+*.cache
+
+# Modelos y exportaciones generadas
+models/
+*.pt
+*.onnx
+*.engine
+*.torchscript
+
+# Variables privadas
+.env
+.env.*
+
+# Editores
+.vscode/
+.idea/
+
+# Sistema operativo
+Thumbs.db
+.DS_Store
+
+# Agente principal IA
+AGENTS.md
+
+# Clases innecesarias en repo
+/src/process_dji_metadata.py
+/src/split_srt_segments.py
+/src/visualize_dji_results.py
+
+# Documentación orientativa
+docs/
