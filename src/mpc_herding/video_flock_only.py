@@ -37,7 +37,7 @@ from ..evaluation_metrics import build_spatial_metrics, select_closest_dog
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "dogRobot_v2_best.pt"
+DEFAULT_MODEL_PATH = PROJECT_ROOT / "models" / "dogRobot_v2_4_2_best.pt"
 OUTPUT_ROOT = PROJECT_ROOT / "runs" / "mpc_herding"
 FLOCK_CLASS_ID = 0
 DOG_CLASS_ID = 1

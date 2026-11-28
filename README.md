@@ -87,7 +87,7 @@ The expected class mapping is:
 | `0` | `flock` |
 | `1` | `dog` |
 
-The default video workflow uses `models/dogRobot_v2_best.pt`. Model weights, datasets, videos, frames, and generated runs are intentionally ignored by Git. Provide them locally before running the relevant workflow.
+The default video workflow uses `models/dogRobot_v2_4_2_best.pt`. Model weights, datasets, videos, frames, and generated runs are intentionally ignored by Git. Provide them locally before running the relevant workflow.
 
 ### Extract Frames
 
@@ -140,13 +140,13 @@ The video pipeline uses only class `0` (`flock`) for control. It approximates th
 Run a fast smoke test first:
 
 ```powershell
-python -m src.mpc_herding.video_flock_only --video videos/rebano_01.MP4 --model models/dogRobot_v2_best.pt --max-frames 20 --horizon 1 --synthetic-animals 25 --image-size 416 --device 0 --progress-interval 1 --debug-timing
+python -m src.mpc_herding.video_flock_only --video videos/rebano_01.MP4 --model models/dogRobot_v2_4_2_best.pt --max-frames 20 --horizon 1 --synthetic-animals 25 --image-size 416 --device 0 --progress-interval 1 --debug-timing
 ```
 
 Recommended full-video command:
 
 ```powershell
-python -m src.mpc_herding.video_flock_only --video videos/rebano_01.MP4 --model models/dogRobot_v2_best.pt --draw-detected-dog --guidance-mode adaptive-sweep --horizon 3 --synthetic-animals 80 --image-size 640 --driving-offset 70 --sweep-amplitude 100 --lateral-drift-gain 1.2 --robot-max-speed 180 --guidance-smoothing 0.9 --guidance-max-step 35 --target 1850,350
+python -m src.mpc_herding.video_flock_only --video videos/rebano_01.MP4 --model models/dogRobot_v2_4_2_best.pt --draw-detected-dog --guidance-mode adaptive-sweep --horizon 3 --synthetic-animals 80 --image-size 640 --driving-offset 70 --sweep-amplitude 100 --lateral-drift-gain 1.2 --robot-max-speed 180 --guidance-smoothing 0.9 --guidance-max-step 35 --target 1850,350
 ```
 
 By default, outputs are saved in `runs/mpc_herding/` as an annotated MP4, a per-frame CSV, a performance CSV, and a performance plot when `matplotlib` is installed.
@@ -192,7 +192,7 @@ The sweep measures computational behavior only. It does not validate herding per
 When DJI video clips have local SRT sidecars, detection results can be joined with clip-local latitude, longitude, altitude, timestamps, and SRT counters:
 
 ```powershell
-python src/process_dji_metadata.py --video videos/VideosWithMetadata/DJI_0151_01.mp4 --srt videos/VideosWithMetadata/Metadata/rebased/DJI_0151_01.SRT --model models/dogRobot_v2_3_best.pt --output-dir runs/dji_metadata --no-video
+python src/process_dji_metadata.py --video videos/VideosWithMetadata/DJI_0151_01.mp4 --srt videos/VideosWithMetadata/Metadata/rebased/DJI_0151_01.SRT --model models/dogRobot_v2_4_2_best.pt --output-dir runs/dji_metadata --no-video
 ```
 
 The workflow writes frame-level detections, all detection boxes, and `summary.csv`. Omit `--video` and `--srt` to process the configured DJI segment directory.
